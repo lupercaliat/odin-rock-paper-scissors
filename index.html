@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    console.log("Hello World");
+    function getComputerChoice(){
+        let randomNumber = getRandomInteger(3);
+        if (randomNumber < 1){
+            return "rock";
+        } else if (randomNumber < 2){
+            return "paper";
+        } else {
+            return "scissor";
+        }
+    }
+
+    function getHumanChoice(){
+        return prompt("Please make your pick:", "rock");
+
+    }
+
+    
+
+    function playGame(){
+        let humanScore = 0;
+        let computerScore = 0;
+        function playRound(humanChoice, computerChoice){
+        humanChoice = humanChoice.toLowerCase();
+        if (humanChoice == computerChoice) {
+            console.log(`It is a tie! Both players chose ${humanChoice}!`);
+            return;
+        }
+
+        switch(humanChoice){
+            case "rock":
+                if (computerChoice == "paper"){
+                    computerScore++;
+                    console.log("You lost!");
+                } else {
+                    humanScore++;
+                    console.log("You won!");
+                }
+                return;
+            
+            case "paper":
+                if (computerChoice == "scissor"){
+                    computerScore++;
+                    console.log("You lost!");
+                } else {
+                    humanScore++;
+                    console.log("You won!");
+                }
+                return;
+            
+            case "scissor":
+                if (computerChoice == "rock"){
+                    computerScore++;
+                    console.log("You lost!");
+                } else {
+                    humanScore++;
+                    console.log("You won!");
+                }
+                return;
+        }
+
+
+        }
+        for (let i = 0; i < 5; i++){
+            playRound(getHumanChoice(), getComputerChoice());
+        }
+        console.log(`Human: ${humanScore.toString()}`);
+        console.log(`Computer: ${computerScore.toString()}`);
+        
+    }
+
+    function getRandomInteger(max){
+        return Math.floor(Math.random()*max);
+    }
+</script>
+</html>
