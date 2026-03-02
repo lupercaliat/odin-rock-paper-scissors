@@ -31,53 +31,77 @@
     function playGame(){
         let humanScore = 0;
         let computerScore = 0;
+
+        const result = document.createElement("div");
+        result.textContent = "Get Started playing! Please pick your choice!";
+        document.body.appendChild(result);
+
+        const scores = document.createElement("div");
+        scores.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
+        document.body.appendChild(scores);
         function playRound(humanChoice, computerChoice){
         humanChoice = humanChoice.toLowerCase();
         if (humanChoice == computerChoice) {
-            console.log(`It is a tie! Both players chose ${humanChoice}!`);
-            return;
+            result.textContent =`It is a tie! Both players chose ${humanChoice}!`;
         }
 
         switch(humanChoice){
             case "rock":
                 if (computerChoice == "paper"){
                     computerScore++;
-                    console.log("You lost!");
+                    result.textContent = "You lost!";
                 } else {
                     humanScore++;
-                    console.log("You won!");
+                    result.textContent = "You won!";
                 }
-                return;
             
             case "paper":
                 if (computerChoice == "scissor"){
                     computerScore++;
-                    console.log("You lost!");
+                    result.textContent = "You lost!";
                 } else {
                     humanScore++;
-                    console.log("You won!");
+                    result.textContent = "You won!";
                 }
-                return;
             
             case "scissor":
                 if (computerChoice == "rock"){
                     computerScore++;
-                    console.log("You lost!");
+                    result.textContent = "You lost!";
                 } else {
                     humanScore++;
-                    console.log("You won!");
+                    result.textContent = "You won!";
                 }
-                return;
         }
-
-
-        }
-        for (let i = 0; i < 5; i++){
-            playRound(getHumanChoice(), getComputerChoice());
-        }
-        console.log(`Human: ${humanScore.toString()}`);
-        console.log(`Computer: ${computerScore.toString()}`);
         
+        scores.textContent = `Human: ${humanScore}, Computer: ${computerScore}`;
+
+        if (humanScore == 5 || computerScore == 5){
+            if (humanScore == 5) {
+                scores.textContent = "Human wins!";
+            } else {
+                scores.textContent = "Computer wins!";
+            }
+
+            
+        }
+
+        }
+        // for (let i = 0; i < 5; i++){
+        //     playRound(getHumanChoice(), getComputerChoice());
+        // }
+        // console.log(`Human: ${humanScore.toString()}`);
+        // console.log(`Computer: ${computerScore.toString()}`);
+
+        ["ROCK", "PAPER", "SCISSOR"].forEach(choice => {
+            const btn = document.createElement("button");
+            btn.textContent = choice;
+            
+            btn.addEventListener("click", () => playRound(choice, getComputerChoice()));
+
+            document.body.appendChild(btn);
+
+        });
     }
 
     function getRandomInteger(max){
